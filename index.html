@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veltrix Labs</title>
+<meta name="description" content="Veltrix Labs builds Berth HCM, HR and payroll software for project-driven companies in Oman and the GCC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one column of bands; the hero pairs the pitch with a live-looking site attendance sheet, the product's most characteristic screen. */
+:root {
+  --bg: #f6f9f9;
+  --surface: #ffffff;
+  --ink: #142326;
+  --muted: #55686c;
+  --line: #d9e4e4;
+  --brand: #0f6b6b;
+  --brand-ink: #ffffff;
+  --mint: #7fe0cf;
+  --tint: #e6f2f1;
+  --present: #e3f1ef;
+  --sick: #f6e7a8;
+  --annual: #cfe0fb;
+  --absent: #f4c7c3;
+  --off: #e9ecec;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1718; --surface: #142224; --ink: #e4eeee; --muted: #9db1b3; --line: #24393b;
+    --brand: #3fb3a4; --brand-ink: #062220; --mint: #7fe0cf; --tint: #173133;
+    --present: #1d3a37; --sick: #5b4d17; --annual: #22385c; --absent: #5c2723; --off: #223032;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1718; --surface: #142224; --ink: #e4eeee; --muted: #9db1b3; --line: #24393b;
+  --brand: #3fb3a4; --brand-ink: #062220; --mint: #7fe0cf; --tint: #173133;
+  --present: #1d3a37; --sick: #5b4d17; --annual: #22385c; --absent: #5c2723; --off: #223032;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--brand); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 72px; }
+.band + .band { border-top: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.lede { color: var(--muted); max-width: 62ch; }
+
+/* Header */
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand b { font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; font-size: 17px; }
+.brand span { display: block; font-size: 10px; letter-spacing: .32em; color: var(--muted); margin-top: -3px; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; margin-top: 14px; }
+.hero h1 em { font-style: normal; color: var(--brand); }
+.hero .lede { margin-top: 18px; font-size: 18px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: var(--font-body); }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+
+/* Attendance sheet mock */
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 40px -24px rgba(15, 60, 60, .45); overflow: hidden; min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.sheet-head strong { font-family: var(--font-display); font-size: 14px; }
+.sheet-head small { color: var(--muted); font-size: 12px; }
+.sheet-scroll { overflow-x: auto; }
+table.att { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+.att th, .att td { padding: 7px 6px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.att th { color: var(--muted); font-weight: 500; font-family: var(--font-mono); font-size: 11px; }
+.att td.name, .att th.name { text-align: left; padding-left: 16px; font-family: var(--font-body); }
+.att td.name { font-weight: 500; }
+.code { display: inline-block; min-width: 30px; padding: 2px 0; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
+.c-p { background: var(--present); } .c-sl { background: var(--sick); } .c-al { background: var(--annual); } .c-a { background: var(--absent); } .c-wo { background: var(--off); color: var(--muted); }
+.att td.md { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 16px; font-size: 11px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sample-note { padding: 0 16px 12px; font-size: 11px; color: var(--muted); }
+
+/* Section headings */
+.sec-head { display: grid; gap: 12px; margin-bottom: 36px; }
+.sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+/* Modules */
+.modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.module { background: var(--surface); padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
+.module h3 { font-size: 17px; font-weight: 600; }
+.module p { color: var(--muted); font-size: 15px; }
+.module ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+.tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); background: var(--tint); padding: 2px 8px; border-radius: 99px; justify-self: start; }
+
+/* Services */
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.service { border-left: 3px solid var(--brand); padding: 4px 0 4px 18px; display: grid; gap: 6px; }
+.service h3 { font-size: 17px; font-weight: 600; }
+.service p { color: var(--muted); font-size: 15px; }
+
+/* Process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 13px; color: var(--brand); border-top: 2px solid var(--brand); padding-top: 10px; }
+.steps h3 { font-size: 16px; font-weight: 600; }
+.steps p { color: var(--muted); font-size: 14px; }
+
+/* Who it's for */
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.fit ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.fit li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--ink); }
+.fit li svg { width: 18px; height: 18px; margin-top: 4px; color: var(--brand); }
+
+/* Contact */
+.contact-card { background: var(--brand); color: var(--brand-ink); border-radius: var(--radius); padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
+.contact-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.contact-card p { opacity: .9; margin-top: 10px; }
+.mailbox { background: color-mix(in srgb, var(--brand-ink) 12%, transparent); border-radius: 8px; padding: 18px; display: grid; gap: 10px; }
+.mailbox label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.mailbox .addr { font-family: var(--font-mono); font-size: 17px; user-select: all; word-break: break-all; }
+.mailbox .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-light { background: var(--brand-ink); color: var(--brand); }
+.btn-outline-light { border-color: color-mix(in srgb, var(--brand-ink) 50%, transparent); color: var(--brand-ink); background: transparent; }
+
+footer { padding-block: 28px; color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .fit, .contact-card { grid-template-columns: 1fr; }
+  .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .band { padding-block: 52px; }
+  nav { display: none; }
+  .modules, .services, .steps { grid-template-columns: 1fr; }
+  .contact-card { padding: 26px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .15s ease, opacity .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Veltrix Labs home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f6b6b"/><polyline points="17,20 32,46 47,20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="20" r="5.5" fill="#7fe0cf"/></svg>
+      <div><b>VELTRIX</b><span>LABS</span></div>
+    </a>
+    <nav aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#services">Services</a>
+      <a href="#how">How we work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Berth HCM by Veltrix Labs</div>
+        <h1>HR and payroll for companies whose people work <em>across projects and sites</em></h1>
+        <p class="lede">Berth HCM is a web-based HR and payroll system built for contracting and project-driven companies in Oman and the GCC. It keeps employees, site attendance, leave, payroll and end-of-service settlements in one place.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Request a demo</a>
+          <a class="btn btn-ghost" href="#product">See what it covers</a>
+        </div>
+      </div>
+
+      <figure class="sheet" aria-label="Example of a site attendance sheet in Berth HCM" style="margin:0">
+        <div class="sheet-head">
+          <strong>Site attendance · Week 47</strong>
+          <small>Project 2026/014 · Main site</small>
+        </div>
+        <div class="sheet-scroll">
+          <table class="att">
+            <thead>
+              <tr><th class="name">Employee</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>OT h</th><th>Mandays</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="name">Steel fixer 01</td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-wo">WO</span></td><td>6:30</td><td class="md">5</td></tr>
+              <tr><td class="name">Mason 04</td><td><span class="code c-p">P</span></td><td><span class="code c-sl">SL</span></td><td><span class="code c-sl">SL</span></td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-wo">WO</span></td><td>2:15</td><td class="md">5</td></tr>
+              <tr><td class="name">Foreman 02</td><td><span class="code c-al">AL</span></td><td><span class="code c-al">AL</span></td><td><span class="code c-al">AL</span></td><td><span class="code c-al">AL</span></td><td><span class="code c-al">AL</span></td><td><span class="code c-wo">WO</span></td><td>0:00</td><td class="md">5</td></tr>
+              <tr><td class="name">Helper 11</td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-a">A</span></td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td><span class="code c-p">P</span></td><td>9:00</td><td class="md">6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--present)"></i>Present</span>
+          <span><i style="background:var(--sick)"></i>Sick leave</span>
+          <span><i style="background:var(--annual)"></i>Annual leave</span>
+          <span><i style="background:var(--absent)"></i>Absent</span>
+          <span><i style="background:var(--off)"></i>Weekly off</span>
+        </div>
+        <figcaption class="sample-note">Sample data for illustration.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="product">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The product</div>
+        <h2>What Berth HCM covers</h2>
+        <p class="lede">One system for the full employee lifecycle, from joining to final settlement, set up for the way Gulf contractors pay and manage their workforce.</p>
+      </div>
+      <div class="modules">
+        <article class="module">
+          <h3>Employees and documents</h3>
+          <p>A complete employee record with personal details, dependants and job history.</p>
+          <ul><li>Passport, visa and labour card tracking</li><li>Expiry reminders for documents</li><li>Employee files and attachments</li></ul>
+        </article>
+        <article class="module">
+          <h3>Time and attendance</h3>
+          <p>Attendance recorded by project and site, the way contractors actually work.</p>
+          <ul><li>Bulk daily attendance per site</li><li>Biometric punch import</li><li>Overtime in hours and minutes</li></ul>
+        </article>
+        <article class="module">
+          <h3>Leave and air tickets</h3>
+          <p>Leave policies, balances and approvals, linked to attendance and payroll.</p>
+          <ul><li>Annual, sick and other leave types</li><li>Departure and return tracking</li><li>Ticket entitlement per employee</li></ul>
+        </article>
+        <article class="module">
+          <h3>Payroll</h3>
+          <p>Monthly payroll calculated from attendance, overtime and earnings, checked before it is approved.</p>
+          <ul><li>Preparer and approver kept separate</li><li>Export for review before approval</li><li>Loans and salary advances recovered automatically</li></ul>
+        </article>
+        <article class="module">
+          <h3>End of service</h3>
+          <p>Gratuity and leave salary provisions, and a final settlement document when an employee leaves.</p>
+          <ul><li>Entitlement by sponsor and employee</li><li>Held salary released at settlement</li><li>Employee closed when settled</li></ul>
+        </article>
+        <article class="module">
+          <h3>Approvals and security</h3>
+          <p>Each user sees only what their role allows, and every change is recorded.</p>
+          <ul><li>Role-based access per company</li><li>Two-factor sign-in for administrators</li><li>Full audit trail</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Services</div>
+        <h2>What we provide</h2>
+        <p class="lede">Veltrix Labs develops Berth HCM and works with each customer to set it up and keep it running.</p>
+      </div>
+      <div class="services">
+        <div class="service"><h3>Software subscription</h3><p>Access to Berth HCM for your company or group of companies, hosted and maintained by us or on your own server.</p></div>
+        <div class="service"><h3>Implementation and data migration</h3><p>Setting up your companies, projects, sites, leave rules and payroll, and importing your existing employee records from Excel.</p></div>
+        <div class="service"><h3>Customisation</h3><p>Adjusting rules, reports and documents to your company's policies, such as overtime, tickets and settlement terms.</p></div>
+        <div class="service"><h3>Training and support</h3><p>Training for HR, payroll and site teams, and ongoing support by email after go-live.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How we work</div>
+        <h2>From first call to live payroll</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Review your process</h3><p>We go through how you record attendance, calculate pay and settle leavers today.</p></li>
+        <li><h3>Set up and import</h3><p>We configure the system to your rules and load your employees, projects and sites.</p></li>
+        <li><h3>Run in parallel</h3><p>Your team runs a payroll month in Berth HCM alongside the current method and compares the results.</p></li>
+        <li><h3>Go live</h3><p>Once the figures match, you switch over, and we stay on hand for support.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap fit">
+      <div class="sec-head" style="margin:0">
+        <div class="eyebrow">Who it is for</div>
+        <h2>Built for project-driven companies</h2>
+        <p class="lede">Berth HCM suits companies with a large site workforce and rules that general HR software does not handle well.</p>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><span>Construction, engineering, MEP and facilities companies</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><span>Workforces spread across many projects and sites</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><span>Own staff and contract workers on the same sites</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><span>Groups running several companies in one system</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg><span>Companies in Oman and across the GCC</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Talk to us about Berth HCM</h2>
+          <p>Tell us how many employees you have and how you run attendance and payroll today. We will reply with a demo time and a proposal.</p>
+        </div>
+        <div class="mailbox">
+          <label for="addr">Email</label>
+          <div class="addr" id="addr">support@veltrixlabs.ai</div>
+          <div class="row">
+            <a class="btn btn-light" href="mailto:support@veltrixlabs.ai?subject=Berth%20HCM%20demo">Send email</a>
+            <button class="btn btn-outline-light" id="copyBtn" type="button">Copy address</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Veltrix Labs. Berth HCM is a product of Veltrix Labs.</span>
+    <span>support@veltrixlabs.ai</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var addr = document.getElementById('addr');
+  function selectText() {
+    try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy address'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(addr.textContent.trim()).then(done, function () { selectText(); btn.textContent = 'Press Ctrl+C'; });
+    } catch (e) { selectText(); btn.textContent = 'Press Ctrl+C'; }
+  });
+})();
+</script>
+</body>
+</html>
